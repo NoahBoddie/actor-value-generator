@@ -1601,9 +1601,10 @@ namespace AVG
 			REL::Relocation<uintptr_t> Character__Actor_VTable{ RE::VTABLE_Character[0] };
 			REL::Relocation<uintptr_t> PlayerCharacter__Actor_VTable{ RE::VTABLE_PlayerCharacter[0] };
 
+			const auto init_values_slot = REL::Relocate<std::size_t>(0x118, 0x118, 0x11A);
 
-			func[0] = Character__Actor_VTable.write_vfunc(0x118, thunk<0>);
-			func[1] = PlayerCharacter__Actor_VTable.write_vfunc(0x118, thunk<1>);
+			func[0] = Character__Actor_VTable.write_vfunc(init_values_slot, thunk<0>);
+			func[1] = PlayerCharacter__Actor_VTable.write_vfunc(init_values_slot, thunk<1>);
 
 			logger::info("InitValuesHook complete...");
 		}
