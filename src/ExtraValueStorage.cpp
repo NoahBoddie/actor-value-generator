@@ -116,8 +116,10 @@ namespace AVG
 
 	bool ExtraValueStorage::RemoveStorage(RE::FormID _id)
 	{
-		WriteLock access_guard{ accessLock };
+		//Lock order must match GetStorage/ObtainStorage (deleteLock -> accessLock), or this deadlocks
+		// against a thread holding a StorageView (deleteLock) while it waits on accessLock.
 		WriteLock delete_guard{ deleteLock };
+		WriteLock access_guard{ accessLock };
 
 		if (!_id)
 			return false;
@@ -138,8 +140,10 @@ namespace AVG
 
 	void ExtraValueStorage::RemoveAllStorages()
 	{
-		WriteLock access_guard{ accessLock };
+		//Lock order must match GetStorage/ObtainStorage (deleteLock -> accessLock), or this deadlocks
+		// against a thread holding a StorageView (deleteLock) while it waits on accessLock.
 		WriteLock delete_guard{ deleteLock };
+		WriteLock access_guard{ accessLock };
 		_valueTable.clear();
 	}
 
